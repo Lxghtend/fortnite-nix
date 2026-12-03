@@ -1,0 +1,17 @@
+# Easy Anti-Cheat Service
+# systemd starts this service through easyanticheat_eos.socket when a game that relies on it launches, and it
+# stops when the game exits.
+[Unit]
+Description=Easy Anti-Cheat (Epic Online Services)
+Documentation=https://easy.ac
+Requires=easyanticheat_eos.socket
+StartLimitIntervalSec=10
+StartLimitBurst=20
+
+[Service]
+ExecStart=/usr/local/bin/easyanticheat_eos
+Type=notify
+NotifyAccess=main
+NonBlocking=yes
+TimeoutStartSec=10
+Environment="EAC_MODE_SERVICE=1"

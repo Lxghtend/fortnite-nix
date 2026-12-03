@@ -1,0 +1,10 @@
+# Easy Anti-Cheat Service socket
+# systemd holds this socket for the Easy Anti-Cheat service. No Easy Anti-Cheat process runs while it is only
+# listening. A connection starts the service, and the anti-cheat module is only loaded when a protected game
+# launches. The service stops again when the last protected game exits.
+[Unit]
+Description=Easy Anti-Cheat (Epic Online Services) - starts the anti-cheat service when a protected game launches
+Documentation=https://easy.ac
+
+[Socket]
+ListenSequentialPacket=@easyanticheat_eos

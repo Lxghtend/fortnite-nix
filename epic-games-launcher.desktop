@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Epic Games Launcher
+Exec=/run/current-system/sw/bin/nix shell nixpkgs#python3 nixpkgs#appimage-run -c appimage-run /home/ethan/Downloads/EpicGamesLauncher-x86_64-9087b3062f4348b9916fb3a43bea37bc.AppImage
+Path=/home/ethan
+Terminal=false
+Categories=Game;
